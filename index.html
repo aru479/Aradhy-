@@ -1,4 +1,57 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAE Study Hub</title><link rel="canonical" href="https://aru479.github.io/Aradhy-/"/><meta name="description" content="System & AI Essentials study hub: lecture notes, cheat sheets, written questions and MCQ practice."/><link rel="stylesheet" href="style.css"></head>
-<body><header><b>SAE <span>STUDY HUB</span></b><nav><button data-tab="home">Overview</button><button data-tab="notes">Notes</button><button data-tab="cheats">Cheat Sheets</button><button data-tab="questions">Questions</button><button data-tab="mcq">MCQs</button></nav></header>
-<main><section class="hero"><small>SYSTEM & AI ESSENTIALS · COURSE C01–C20</small><h1>Understand more.<br><em>Revise faster.</em></h1><p>Detailed lecture notes, dedicated cheat sheets, written practice and MCQs based on your uploaded course material.</p><div class="stats"><b>20 <small>Lecture modules</small></b><b>90+ <small>MCQs</small></b><b>4 <small>Revision areas</small></b></div></section><div class="bar"><h2 id="heading">Study dashboard</h2><input id="search" placeholder="Search topics and concepts"></div><div id="app"></div></main><footer>Built from uploaded SAE lectures, revision notes, command guides and worksheets.</footer><script src="data.js"></script><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9fb">
+<title>SAE Study Studio — System & AI Essentials</title>
+<link rel="canonical" href="https://aru479.github.io/Aradhy-/">
+<meta name="description" content="A focused study studio for System & AI Essentials: deep lecture notes, revision sheets, terminal reference, written practice and MCQ drills.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="SAE Study Studio home"><span class="brand-mark">S<span>.</span></span><span class="brand-copy">SAE <b>STUDY STUDIO</b><small>SYSTEM & AI ESSENTIALS</small></span></a>
+  <nav class="primary-nav" aria-label="Main navigation">
+    <button data-tab="home" class="nav-link active"><span>⌂</span> Overview</button>
+    <button data-tab="notes" class="nav-link"><span>▤</span> Lectures</button>
+    <button data-tab="cheats" class="nav-link"><span>⌘</span> Cheat sheets</button>
+    <button data-tab="questions" class="nav-link"><span>☷</span> Questions</button>
+    <button data-tab="mcq" class="nav-link"><span>◉</span> MCQ lab</button>
+  </nav>
+  <div class="header-right"><span class="status-dot"></span><span>Course workspace</span><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> COURSE MAP <b>C01 — C20</b></div>
+    <h1>Learn the system.<br><em>Understand the intelligence.</em></h1>
+    <p>A considered study space for the full System & AI Essentials course. Learn concepts in context, revise from compact references, then test what you actually remember.</p>
+    <div class="hero-actions"><button class="btn btn-dark" data-tab="notes">Explore lectures <span>↗</span></button><button class="btn btn-quiet" data-tab="mcq">Go to MCQ lab <span>→</span></button></div>
+    <div class="hero-foot"><span>01 / LEARN</span><i></i><span>02 / REVISE</span><i></i><span>03 / APPLY</span></div>
+  </div>
+  <div class="hero-art" aria-label="Abstract illustration of connected system layers">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-core"><div class="core-grid"></div><strong>SAE</strong><small>KNOWLEDGE SYSTEM</small></div>
+    <div class="art-node node-a"><span>01</span> SYSTEMS</div><div class="art-node node-b"><span>02</span> NETWORKS</div><div class="art-node node-c"><span>03</span> INTELLIGENCE</div>
+    <svg class="art-lines" viewBox="0 0 500 400" aria-hidden="true"><path d="M250 200 L110 100 L65 170 M250 200 L405 93 L440 155 M250 200 L390 330 L440 270 M250 200 L95 320 L52 273"/><circle cx="110" cy="100" r="4"/><circle cx="405" cy="93" r="4"/><circle cx="390" cy="330" r="4"/><circle cx="95" cy="320" r="4"/></svg>
+  </div>
+</section>
+<section class="metrics-row" id="metrics">
+  <div class="metric"><span class="metric-icon">▤</span><div><strong id="metric-lectures">20</strong><small>LECTURE MODULES</small></div></div>
+  <div class="metric"><span class="metric-icon">⌘</span><div><strong id="metric-sheets">10</strong><small>REFERENCE SHEETS</small></div></div>
+  <div class="metric"><span class="metric-icon">☷</span><div><strong id="metric-questions">53</strong><small>WRITTEN PROMPTS</small></div></div>
+  <div class="metric"><span class="metric-icon">◉</span><div><strong id="metric-mcqs">90</strong><small>MCQ QUESTIONS</small></div></div>
+</section>
+<section class="workspace-head">
+  <div><div class="eyebrow">THE WORKSPACE</div><h2 id="heading">Choose how you want to study.</h2><p id="subheading">Go from first principles to a focused test of understanding.</p></div>
+  <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search topics, terms, commands…" autocomplete="off"><kbd>⌘ K</kbd></label>
+</section>
+<div id="app" aria-live="polite"></div>
+</main>
+<footer class="footer"><div class="footer-brand">SAE <b>STUDY STUDIO</b></div><span>Built for thoughtful revision · Based on course lectures, notes and worksheets</span><a href="https://github.com/aru479/Aradhy-" target="_blank" rel="noreferrer">SOURCE REPOSITORY ↗</a></footer>
+</div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
