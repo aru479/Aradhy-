@@ -1,21 +1,21 @@
 (()=>{
 const $=s=>document.querySelector(s);
 let tab='home',lectureIndex=0,cheatGroup='All',quiz={questions:[],position:0,score:0,answered:0,selected:null,finished:false,mode:'all',size:15,results:[]};
-const researchTabs=['research','research-questions','research-mcq'];
-const researchTitles={'research':['Research Papers Library','Ten foundational papers — analysed, organised and connected to the course.'],'research-questions':['Research Paper Questions','Paper-wise written practice with source-aligned answer frameworks.'],'research-mcq':['Research Paper MCQ Lab','An independent MCQ bank built only from the ten uploaded research papers.']};
+const researchTabs=['research','research-evolution','research-questions','research-mcq'];
+const researchTitles={'research':['Research Papers Library','Ten foundational papers — analysed, organised and connected to the course.'],'research-evolution':['Research Evolution','A comparative timeline showing how ideas connect across the ten papers.'],'research-questions':['Research Paper Questions','Paper-wise written practice with source-aligned answer frameworks.'],'research-mcq':['Research Paper MCQ Lab','An independent MCQ bank built only from the ten uploaded research papers.']};
 window.SAE_SET_TAB=setTab;
 const titles={home:['Choose how you want to study.','Go from first principles to a focused test of understanding.'],notes:['Lecture workspace','Read in sequence, expand the sections that matter and revise the exam takeaway.'],cheats:['Quick reference library','Find a command, formula, permission pattern or workflow without digging through the full notes.'],questions:['Written practice','Build clear answers with definitions, comparisons, sequences and worked calculations.'],mcq:['MCQ practice lab','Answer in focused rounds, review why an option is right and track your accuracy.']};
 const iconFor={notes:'▤',cheats:'⌘',questions:'☷',mcq:'◉'};
 const $app=$('#app');
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function search(){return ($('#search').value||'').trim().toLowerCase();}
-function setTab(name){tab=name;document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));const meta=researchTitles[name]||titles[name];$('#heading').textContent=meta[0];$('#subheading').textContent=meta[1];$('#search').placeholder=name==='cheats'?'Search commands, values, formulas…':name==='mcq'?'Search MCQ topics or questions…':researchTabs.includes(name)?'Search paper titles, concepts, methods…':'Search topics, terms, concepts…';if(name!=='research'&&name!=='research-questions'&&name!=='research-mcq')$('#search').value='';render();$('.primary-nav').classList.remove('open');window.scrollTo({top:document.querySelector('.workspace-head').offsetTop-88,behavior:'smooth'});}
+function setTab(name){tab=name;document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));const meta=researchTitles[name]||titles[name];$('#heading').textContent=meta[0];$('#subheading').textContent=meta[1];$('#search').placeholder=name==='cheats'?'Search commands, values, formulas…':name==='mcq'?'Search MCQ topics or questions…':researchTabs.includes(name)?'Search paper titles, concepts, methods…':'Search topics, terms, concepts…';if(!researchTabs.includes(name))$('#search').value='';render();$('.primary-nav').classList.remove('open');window.scrollTo({top:document.querySelector('.workspace-head').offsetTop-88,behavior:'smooth'});}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 $('#menu-toggle').addEventListener('click',()=>$('.primary-nav').classList.toggle('open'));
 $('#search').addEventListener('input',()=>{if(researchTabs.includes(tab)){SAE_RESEARCH_SEARCH();return;}if(tab==='mcq'&&quiz.questions.length&&quiz.position<quiz.questions.length){renderQuizQuestion();}else render();});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#search').focus();}});
 function metrics(){$('#metric-lectures').textContent=SAE.lectures.length;$('#metric-sheets').textContent=SAE.cheatSheets.length;$('#metric-questions').textContent=SAE.questions.length;$('#metric-mcqs').textContent=SAE.mcqs.length;}
-function render(){if(tab==='home')return renderHome();if(tab==='notes')return renderNotes();if(tab==='cheats')return renderCheats();if(tab==='questions')return renderQuestions();if(tab==='mcq')return quiz.questions.length?renderQuizQuestion():renderQuizSetup();if(tab==='research')return SAE_RESEARCH_RENDER.library();if(tab==='research-questions')return SAE_RESEARCH_RENDER.questions();if(tab==='research-mcq')return SAE_RESEARCH_RENDER.mcq();}
+function render(){if(tab==='home')return renderHome();if(tab==='notes')return renderNotes();if(tab==='cheats')return renderCheats();if(tab==='questions')return renderQuestions();if(tab==='mcq')return quiz.questions.length?renderQuizQuestion():renderQuizSetup();if(tab==='research')return SAE_RESEARCH_RENDER.library();if(tab==='research-evolution')return SAE_EVOLUTION_RENDER();if(tab==='research-questions')return SAE_RESEARCH_RENDER.questions();if(tab==='research-mcq')return SAE_RESEARCH_RENDER.mcq();}
 function renderHome(){
  const q=search();
  const cards=[
@@ -24,8 +24,9 @@ function renderHome(){
  ['questions','03 / APPLY','Written questions','Practise definitions, comparisons, scenarios, calculations and long answers.','✎'],
  ['mcq','04 / TEST','MCQ lab','Run focused quizzes with instant feedback and a review at the end.','◎'],
  ['research','05 / PRIMARY SOURCES','Research papers','Study ten foundational papers through structured analysis, key ideas and source notes.','⌁'],
- ['research-questions','06 / DEEP PRACTICE','Research questions','Paper-wise written questions with answer frameworks.','☷'],
- ['research-mcq','07 / SELF TEST','Research MCQs','A dedicated multiple-choice bank for all ten papers.','◈']
+ ['research-evolution','06 / CONNECT THE IDEAS','Research evolution','Trace the development of computation, learning, search and language models across the papers.','↗'],
+ ['research-questions','07 / DEEP PRACTICE','Research questions','Paper-wise written questions with answer frameworks.','☷'],
+ ['research-mcq','08 / SELF TEST','Research MCQs','A dedicated multiple-choice bank for all ten papers.','◈']
  ];
  const filtered=SAE.lectures.filter(l=>(l.title+' '+l.summary+' '+l.sections.flat().join(' ')).toLowerCase().includes(q));
  $app.innerHTML='<div class="study-grid stagger">'+cards.map(c=>'<article class="study-card" data-tab="'+c[0]+'"><span class="card-no">'+c[1]+'</span><span class="card-icon">'+c[4]+'</span><h3>'+c[2]+'</h3><p>'+c[3]+'</p><span class="card-link">OPEN SECTION ↗</span></article>').join('')+'</div><div class="section-intro"><div><h3>Course map</h3><p>20 connected modules · select a lecture to open the study notes</p></div><span class="section-kicker">C01 — C20</span></div><div class="course-map stagger">'+filtered.map(l=>'<button class="course-tile" data-lecture="'+SAE.lectures.indexOf(l)+'"><small>C'+String(l.no).padStart(2,'0')+'</small><b>'+esc(l.title)+'</b><span>'+esc(l.summary)+'</span></button>').join('')+'</div>';
