@@ -1,0 +1,10 @@
+/* SAE Study Studio — pointer and motion polish */
+.cursor-halo,.cursor-core{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;opacity:0;transform:translate3d(-100px,-100px,0);will-change:transform,opacity}
+.cursor-halo{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(83,123,108,.55);border-radius:50%;background:rgba(219,236,229,.12);transition:width .22s ease,height .22s ease,margin .22s ease,border-color .22s ease,background .22s ease,opacity .2s ease}
+.cursor-core{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#426c5d;transition:opacity .15s ease}
+.cursor-halo.is-visible,.cursor-core.is-visible{opacity:1}
+.cursor-halo.is-active{width:48px;height:48px;margin:-24px 0 0 -24px;background:rgba(219,236,229,.27);border-color:rgba(66,108,93,.78)}
+.cursor-halo.is-pressed{width:27px;height:27px;margin:-13.5px 0 0 -13.5px;background:rgba(169,200,184,.28)}
+@media(hover:hover) and (pointer:fine){body.custom-cursor,body.custom-cursor button,body.custom-cursor a,body.custom-cursor [role="button"],body.custom-cursor summary{cursor:none!important}}
+@media(hover:none),(pointer:coarse){.cursor-halo,.cursor-core{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cursor-halo,.cursor-core{display:none!important}}
