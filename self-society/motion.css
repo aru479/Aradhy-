@@ -41,7 +41,10 @@ button:active:not(:disabled){transform:translateY(1px) scale(.985)}
 .cursor-hover .cursor-ring{scale:1.55;background:rgba(217,165,46,.14);border-color:var(--gold)}
 .cursor-hover .cursor-dot{scale:1.45}
 .cursor-press .cursor-ring{scale:.76;background:rgba(166,50,62,.18)}
-.interaction-ripple{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(217,165,46,.34);pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:ripple-out 520ms ease-out forwards}
+.interaction-ripple{position:absolute;z-index:1;width:12px;height:12px;border-radius:50%;background:rgba(217,165,46,.34);pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:ripple-out 520ms ease-out forwards;contain:strict}
+button,.module-card,.course-tile{position:relative;isolation:isolate}
+button:disabled{pointer-events:auto}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover{filter:brightness(1.015)}}
 @keyframes orbit-breathe{from{transform:rotate(-27deg) scale(.98)}to{transform:rotate(-20deg) scale(1.04)}}
 @keyframes orbit-turn{to{transform:rotate(402deg)}}
 @keyframes core-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
@@ -50,8 +53,8 @@ button:active:not(:disabled){transform:translateY(1px) scale(.985)}
 @keyframes panel-enter{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes section-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ripple-out{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
-@media(pointer:fine){body,button,a,.module-card,.course-tile,.option,.lesson-btn,summary{cursor:none}input{cursor:text}}
-@media(pointer:fine){.motion-native-cursor body,.motion-native-cursor button,.motion-native-cursor a,.motion-native-cursor .module-card,.motion-native-cursor .course-tile,.motion-native-cursor .option,.motion-native-cursor .lesson-btn,.motion-native-cursor summary{cursor:auto}.motion-native-cursor input{cursor:text}}
+@media(pointer:fine){.motion-ready,.motion-ready body,.motion-ready button,.motion-ready a,.motion-ready .module-card,.motion-ready .course-tile,.motion-ready .option,.motion-ready .lesson-btn,.motion-ready summary{cursor:none}.motion-ready input{cursor:text}}
+@media(pointer:fine){.motion-native-cursor,.motion-native-cursor body,.motion-native-cursor button,.motion-native-cursor a,.motion-native-cursor .module-card,.motion-native-cursor .course-tile,.motion-native-cursor .option,.motion-native-cursor .lesson-btn,.motion-native-cursor summary{cursor:auto}.motion-native-cursor input{cursor:text}}
 @media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
 @media(max-width:820px){.module-card:hover{transform:translateY(-3px)}.orbit-b{animation-duration:60s}}
 @media(hover:none){.module-card:hover,.perma:hover,.flow-node:hover{transform:none;box-shadow:none}.module-card:after{display:none}}
