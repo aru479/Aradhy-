@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf7ef">
+<title>Self & Society — Study Studio</title>
+<meta name="description" content="A visual, simplified study companion for Self and Society: Inner Self, Outer Self and the Science of Happiness.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+<a class="brand" href="#"><span class="brand-mark">S<span>.</span></span><span>SELF & SOCIETY<small>VISUAL STUDY STUDIO · RISHIHOOD FOUNDATION PROGRAM</small></span></a>
+<nav id="nav" class="nav">
+<button class="nav-item active" data-view="overview">Overview</button>
+<button class="nav-item" data-view="m1">01 · Inner Self</button>
+<button class="nav-item" data-view="m2">02 · Outer Self</button>
+<button class="nav-item" data-view="h1">03 · Happiness I</button>
+<button class="nav-item" data-view="h2">04 · Happiness II</button>
+<button class="nav-item" data-view="quiz">Quiz & Revision</button>
+</nav>
+<button id="menu" class="menu" aria-label="Toggle navigation">☰</button>
+</header>
+<main>
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow">FOUR MODULES · ONE CONNECTED JOURNEY</div>
+<h1>Understand yourself.<br><em>Flourish in the world.</em></h1>
+<p>A clear, visual companion to your Self & Society material. Learn the ideas in simple language, connect them through diagrams, and check your understanding as you go.</p>
+<div class="hero-actions"><button class="primary" data-go="m1">Start learning ↗</button><button class="secondary" data-go="quiz">Test your understanding →</button></div>
+<div class="hero-foot"><span>01 · LEARN</span><i></i><span>02 · CONNECT</span><i></i><span>03 · REVISE</span></div>
+</div>
+<div class="hero-visual" aria-label="Illustration of inner self connected to society and wellbeing">
+<div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core"><b>SELF</b><small>AND SOCIETY</small></div>
+<div class="orb-label label-a">IDENTITY</div><div class="orb-label label-b">CONNECTION</div><div class="orb-label label-c">WELLBEING</div><div class="orb-label label-d">GROWTH</div>
+</div>
+</section>
+<section class="stats"><div><strong>04</strong><small>STUDY MODULES</small></div><div><strong>14+</strong><small>CORE CONCEPT GROUPS</small></div><div><strong>08</strong><small>VISUAL WORKFLOWS</small></div><div><strong>SELF</strong><small>AT THE CENTRE</small></div></section>
+<section class="workspace-head"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h2 id="heading">Choose a module to begin.</h2><p id="subheading">Simple explanations, visual summaries and useful revision prompts.</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search concepts, terms and examples…"><kbd>⌘ K</kbd></label></section>
+<div id="app" aria-live="polite"></div>
+</main>
+<footer><b>SELF & SOCIETY · STUDY STUDIO</b><span>Study companion based on the four uploaded classroom presentations · Simplified notes, original diagrams</span><a href="https://github.com/aru479/Aradhy-" target="_blank" rel="noreferrer">GITHUB REPOSITORY ↗</a></footer>
+</div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
