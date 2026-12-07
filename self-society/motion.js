@@ -5,18 +5,20 @@
   const coarseQuery=window.matchMedia("(pointer: coarse)");
   let reduce=reduceQuery.matches;
   let fine=fineQuery.matches&&!coarseQuery.matches;
-  let pointer=null, pointerListeners=false, pointerX=0, pointerY=0;
+  let pointer=null;
+  let lastPointerType="mouse";
 
   if(reduce) root.classList.add("reduced-motion");
 
+  function clearCursor(){
+    pointer?.remove();
+    pointer=null;
+    root.classList.remove("motion-ready","cursor-hover","cursor-press");
+    root.classList.add("motion-native-cursor");
+  }
+
   function ensureCursor(){
-    if(reduce||!fine){
-      pointer?.remove();
-      pointer=null;
-      root.classList.remove("motion-ready","cursor-hover","cursor-press");
-      root.classList.add("motion-native-cursor");
-      return;
-    }
+    if(reduce||!fine){clearCursor();return;}
     root.classList.remove("motion-native-cursor");
     if(!pointer){
       pointer=document.createElement("span");
@@ -27,39 +29,40 @@
     root.classList.add("motion-ready");
   }
 
-  function bindPointerListeners(){
-    if(pointerListeners||reduce||!fine) return;
-    pointerListeners=true;
-    document.addEventListener("pointermove",e=>{
-      if(e.pointerType==="touch") return;
-      pointerX=e.clientX;
-      pointerY=e.clientY;
+  document.addEventListener("pointermove",e=>{
+    lastPointerType=e.pointerType||"mouse";
+    if(lastPointerType!=="mouse"&&lastPointerType!=="pen") return;
+    if(!reduce&&fine){
+      ensureCursor();
       if(pointer){
-        pointer.style.transform="translate3d("+pointerX+"px,"+pointerY+"px,0) translate(-50%,-50%)";
+        pointer.style.left=e.clientX+"px";
+        pointer.style.top=e.clientY+"px";
       }
-    },{passive:true});
-    const interactive="a,button,input,summary,.module-card,.course-tile,.option,.lesson-btn";
-    document.addEventListener("pointerover",e=>{
-      if(e.target instanceof Element&&e.target.closest(interactive)) root.classList.add("cursor-hover");
-    });
-    document.addEventListener("pointerout",e=>{
-      const target=e.target instanceof Element?e.target:null;
-      const next=e.relatedTarget instanceof Element?e.relatedTarget:null;
-      if(target?.closest(interactive)&&!next?.closest(interactive)) root.classList.remove("cursor-hover");
-    });
-    document.addEventListener("pointerdown",e=>{
-      if(e.pointerType!=="touch") root.classList.add("cursor-press");
-    });
-    document.addEventListener("pointerup",()=>root.classList.remove("cursor-press"));
-    document.addEventListener("pointercancel",()=>root.classList.remove("cursor-press"));
-    document.addEventListener("pointerleave",()=>root.classList.remove("cursor-hover","cursor-press"));
-    document.addEventListener("visibilitychange",()=>{
-      if(document.hidden) root.classList.remove("cursor-hover","cursor-press");
-    });
-  }
+    }
+  },{passive:true});
+
+  const interactive="a,button,input,summary,.module-card,.course-tile,.option,.lesson-btn";
+  document.addEventListener("pointerover",e=>{
+    if(lastPointerType==="touch") return;
+    const target=e.target instanceof Element?e.target:null;
+    if(target?.closest(interactive)) root.classList.add("cursor-hover");
+  });
+  document.addEventListener("pointerout",e=>{
+    const target=e.target instanceof Element?e.target:null;
+    const next=e.relatedTarget instanceof Element?e.relatedTarget:null;
+    if(target?.closest(interactive)&&!next?.closest(interactive)) root.classList.remove("cursor-hover");
+  });
+  document.addEventListener("pointerdown",e=>{
+    if(e.pointerType!=="touch") root.classList.add("cursor-press");
+  });
+  document.addEventListener("pointerup",()=>root.classList.remove("cursor-press"));
+  document.addEventListener("pointercancel",()=>root.classList.remove("cursor-press"));
+  document.addEventListener("pointerleave",()=>root.classList.remove("cursor-hover","cursor-press"));
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) root.classList.remove("cursor-hover","cursor-press");
+  });
 
   ensureCursor();
-  bindPointerListeners();
 
   const revealTargets="#app > *, .module-card, .course-tile, .reading, .side-panel, .quiz-panel, .stats > div";
   if(!reduce&&"IntersectionObserver" in window){
@@ -87,7 +90,6 @@
     fine=fineQuery.matches&&!coarseQuery.matches;
     root.classList.toggle("reduced-motion",reduce);
     ensureCursor();
-    if(!reduce&&fine) bindPointerListeners();
   }
   reduceQuery.addEventListener?.("change",updateMotion);
   fineQuery.addEventListener?.("change",updateMotion);
