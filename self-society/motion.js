@@ -22,18 +22,12 @@
   }
   ensureCursor();
   if(fine&&!reduce){
-    pointer=document.createElement("span");
-    pointer.className="cursor-dot";
-    pointer.setAttribute("aria-hidden","true");
-    ring=document.createElement("span");
-    ring.className="cursor-ring";
-    ring.setAttribute("aria-hidden","true");
-    document.body.append(pointer,ring);
     document.addEventListener("pointermove",e=>{
       x=e.clientX;y=e.clientY;
       if(!raf) raf=requestAnimationFrame(draw);
     },{passive:true});
     function draw(){
+      if(!pointer||!ring){raf=0;return;}
       tx+=(x-tx)*.32;ty+=(y-ty)*.32;
       pointer.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
       ring.style.transform="translate3d("+tx+"px,"+ty+"px,0) translate(-50%,-50%)";
@@ -42,11 +36,12 @@
     }
     const interactive="a,button,input,summary,.module-card,.course-tile,.option,.lesson-btn";
     document.addEventListener("pointerover",e=>{
-      if(e.target.closest(interactive)) root.classList.add("cursor-hover");
+      if(e.target instanceof Element&&e.target.closest(interactive)) root.classList.add("cursor-hover");
     });
     document.addEventListener("pointerout",e=>{
+      const target=e.target instanceof Element?e.target:null;
       const next=e.relatedTarget instanceof Element?e.relatedTarget:null;
-      if(e.target.closest(interactive)&&!next?.closest(interactive)) root.classList.remove("cursor-hover");
+      if(target?.closest(interactive)&&!next?.closest(interactive)) root.classList.remove("cursor-hover");
     });
     document.addEventListener("pointerdown",()=>root.classList.add("cursor-press"));
     document.addEventListener("pointerup",()=>root.classList.remove("cursor-press"));
