@@ -35,16 +35,26 @@ button:active:not(:disabled){transform:translateY(1px) scale(.985)}
 .reveal-pending{opacity:0;transform:translateY(14px);transition:opacity 520ms var(--ease-out),transform 520ms var(--ease-out)}
 .reveal-pending.is-visible{opacity:1;transform:translateY(0)}
 
-/* Soft cursor bubble: follows the pointer directly and never captures clicks. */
-.cursor-dot{position:fixed;z-index:1000;width:24px;height:24px;border:1px solid rgba(123,53,53,.28);border-radius:50%;background:rgba(174,76,76,.09);box-shadow:0 2px 10px rgba(76,28,37,.08);opacity:0;pointer-events:none;transform:translate(-50%,-50%);transition:opacity 120ms ease,background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease;will-change:left,top}
-.motion-ready .cursor-dot{opacity:1}
-.cursor-hover .cursor-dot{background:rgba(174,76,76,.15);border-color:rgba(123,53,53,.42);box-shadow:0 3px 13px rgba(76,28,37,.12)}
-.cursor-press .cursor-dot{background:rgba(217,165,46,.22);border-color:rgba(180,130,30,.58);box-shadow:0 1px 5px rgba(76,28,37,.08)}
+/* Animated cursor bubble: its center stays at the real pointer at all times. */
+.cursor-dot{position:fixed;z-index:1000;width:24px;height:24px;border:1px solid rgba(123,53,53,.3);border-radius:50%;background:rgba(174,76,76,.09);box-shadow:0 2px 10px rgba(76,28,37,.08);opacity:0;pointer-events:none;transform:translate(-50%,-50%);transform-origin:center;will-change:left,top,transform;transition:opacity 130ms ease,background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.cursor-dot:before,.cursor-dot:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(174,76,76,.22);border-radius:50%;opacity:0;transform:scale(.72);pointer-events:none}
+.cursor-dot:after{inset:4px;border:0;background:radial-gradient(circle,rgba(174,76,76,.18),transparent 72%)}
+.motion-ready .cursor-dot{opacity:1;animation:cursor-float 3.8s ease-in-out infinite}
+.cursor-hover .cursor-dot{background:rgba(174,76,76,.16);border-color:rgba(123,53,53,.48);box-shadow:0 4px 15px rgba(76,28,37,.14);animation:cursor-hover-pop 300ms cubic-bezier(.2,.9,.25,1.25) both}
+.cursor-hover .cursor-dot:before{animation:cursor-aura 620ms ease-out both}
+.cursor-hover .cursor-dot:after{opacity:1}
+.cursor-press .cursor-dot{background:rgba(217,165,46,.25);border-color:rgba(180,130,30,.65);box-shadow:0 1px 6px rgba(76,28,37,.1);animation:cursor-click 220ms cubic-bezier(.2,.8,.25,1.25) both}
+.cursor-press .cursor-dot:before{animation:cursor-aura 480ms ease-out both}
+.cursor-press .cursor-dot:after{opacity:1;background:radial-gradient(circle,rgba(217,165,46,.24),transparent 72%)}
 .motion-ready,.motion-ready body,.motion-ready button,.motion-ready a,.motion-ready .module-card,.motion-ready .course-tile,.motion-ready .option,.motion-ready .lesson-btn,.motion-ready summary{cursor:none}
 .motion-ready input{cursor:text}
 .interaction-ripple{position:absolute;z-index:1;width:12px;height:12px;border-radius:50%;background:rgba(217,165,46,.26);pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:ripple-out 520ms ease-out forwards;contain:strict}
 button,.module-card,.course-tile{position:relative;isolation:isolate}
 @media(hover:hover) and (pointer:fine){button:not(:disabled):hover{filter:brightness(1.015)}}
+@keyframes cursor-float{0%,100%{box-shadow:0 2px 10px rgba(76,28,37,.08)}50%{box-shadow:0 4px 15px rgba(76,28,37,.13)}}
+@keyframes cursor-hover-pop{0%{transform:translate(-50%,-50%) scale(.88)}58%{transform:translate(-50%,-50%) scale(1.16)}100%{transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes cursor-click{0%{transform:translate(-50%,-50%) scale(1.06)}45%{transform:translate(-50%,-50%) scale(.82)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes cursor-aura{0%{opacity:.62;transform:scale(.72)}100%{opacity:0;transform:scale(1.9)}}
 @keyframes orbit-breathe{from{transform:rotate(-27deg) scale(.98)}to{transform:rotate(-20deg) scale(1.04)}}
 @keyframes orbit-turn{to{transform:rotate(402deg)}}
 @keyframes core-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
