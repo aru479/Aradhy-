@@ -12,10 +12,27 @@ const meta={
 const icons={m1:"◎",m2:"◌",h1:"☼",h2:"≈"};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function search(){return ($("#search").value||"").trim().toLowerCase();}
-function setView(v){view=v;lesson=0;quiz={items:[],pos:0,score:0,answered:false,done:false,selected:null};document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));$("#heading").textContent=meta[v][0];$("#subheading").textContent=meta[v][1];$("#search").value="";$("#search").placeholder=v==="quiz"?"Search glossary terms…":"Search concepts, terms and examples…";render();document.querySelector(".workspace-head").scrollIntoView({behavior:"smooth",block:"start"});$("#nav").classList.remove("open");}
+function setView(v){
+ if(!meta[v]) return;
+ view=v;lesson=0;quiz={items:[],pos:0,score:0,answered:false,done:false,selected:null};
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ $("#heading").textContent=meta[v][0];$("#subheading").textContent=meta[v][1];
+ $("#search").value="";$("#search").placeholder=v==="quiz"?"Search glossary terms…":"Search concepts, terms and examples…";
+ render();
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".workspace-head").scrollIntoView({behavior:"smooth",block:"start"});
+ closeMenu();
+}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.go)));
-$("#menu").onclick=()=>$("#nav").classList.toggle("open");
+function closeMenu(){
+ const nav=$("#nav"),button=$("#menu");nav.classList.remove("open");button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","Open navigation");
+}
+$("#menu").addEventListener("click",()=>{
+ const nav=$("#nav"),button=$("#menu"),open=!nav.classList.contains("open");
+ nav.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+});
+document.addEventListener("click",e=>{if(!e.target.closest("#nav")&&!e.target.closest("#menu"))closeMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
 $("#search").addEventListener("input",()=>render());
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search").focus();}});
 function flow(title,steps,note=""){return '<div class="visual-panel"><div class="visual-title">'+esc(title)+'</div><div class="flow-row">'+steps.map((x,i)=>(i?'<span class="flow-arrow">→</span>':'')+'<div class="flow-node">'+esc(x)+'</div>').join("")+'</div>'+(note?'<div class="diagram-note">'+esc(note)+'</div>':'')+'</div>';}
@@ -50,7 +67,7 @@ function renderOverview(){
  const labels=["01 / SELF-DISCOVERY","02 / SOCIAL WORLD","03 / FLOURISHING","04 / EVERYDAY WELLBEING"];
  app.innerHTML='<div class="module-grid fade">'+cards.map(({m,i})=>'<article class="module-card" data-module="'+m.id+'"><span class="module-tag">'+labels[i]+'</span><span class="module-icon">'+icons[m.id]+'</span><h3>'+esc(m.title)+'</h3><p>'+esc(m.subtitle)+'. '+esc(m.intro.slice(0,110))+'…</p><span class="module-open">OPEN MODULE ↗</span></article>').join("")+'</div><div class="section-intro"><div><h3>The learning journey</h3><p>Move from self-understanding to relationships, flourishing and everyday wellbeing.</p></div><span class="section-kicker">4 CONNECTED MODULES</span></div>'+flow("FROM INNER UNDERSTANDING TO FLOURISHING",["Know the inner self","Connect with others","Understand happiness","Practise wellbeing"],"This is a learning pathway across the four presentations, not a clinical or diagnostic model.")+'<div class="section-intro"><div><h3>Quick revision map</h3><p>Open a tile to jump directly into its topic.</p></div></div><div class="course-map">'+SS.modules.flatMap(m=>m.sections.map((s,i)=>({m,s,i}))).filter(x=>(x.s.title+" "+x.s.lead).toLowerCase().includes(q)).map(x=>'<button class="course-tile" data-open="'+x.m.id+'" data-lesson="'+x.i+'"><small>'+x.m.tag+'</small><b>'+esc(x.s.title)+'</b><span>'+esc(x.s.lead)+'</span></button>').join("")+'</div>';
  app.querySelectorAll("[data-module]").forEach(b=>b.onclick=()=>setView(b.dataset.module));
- app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{view=b.dataset.open;lesson=+b.dataset.lesson;document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.view===view));$("#heading").textContent=meta[view][0];$("#subheading").textContent=meta[view][1];render();});
+ app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{view=b.dataset.open;lesson=+b.dataset.lesson;document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.view===view));$("#heading").textContent=meta[view][0];$("#subheading").textContent=meta[view][1];render();closeMenu();if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".workspace-head").scrollIntoView({behavior:"smooth",block:"start"});});
 }
 function renderModule(){
  const mod=SS.modules.find(m=>m.id===view),q=search();
@@ -68,17 +85,19 @@ function renderQuiz(){
  }
  renderQuestion();
 }
-function startQuiz(){quiz={items:[...SS.quiz].sort(()=>Math.random()-.5),pos:0,score:0,answered:false,done:false,selected:null};renderQuestion();}
+function startQuiz(){if(!Array.isArray(SS.quiz)||!SS.quiz.length){app.innerHTML="<div class=\"empty\">Quiz questions are not available right now.</div>";return;}quiz={items:[...SS.quiz].sort(()=>Math.random()-.5),pos:0,score:0,answered:false,done:false,selected:null};renderQuestion();}
 function renderQuestion(){
  const item=quiz.items[quiz.pos],total=quiz.items.length;
+ if(!item||!total){quiz={items:[],pos:0,score:0,answered:false,done:false,selected:null};renderQuiz();return;}
  app.innerHTML='<section class="quiz-panel fade"><div class="quiz-head"><h3>Knowledge check</h3><span>QUESTION '+(quiz.pos+1)+' / '+total+'</span></div><div class="quiz-progress"><span style="width:'+((quiz.pos+(quiz.answered?1:0))/total*100)+'%"></span></div><div class="eyebrow">'+esc(item.m.toUpperCase())+'</div><div class="quiz-question">'+esc(item.q)+'</div><div class="options">'+item.o.map((o,i)=>'<button class="option" data-option="'+i+'" '+(quiz.answered?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")+'</div><div class="feedback '+(quiz.answered?'show':'')+'">'+(quiz.answered?(quiz.selected===item.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+esc(item.e):"")+'</div><div class="quiz-actions"><button class="btn-small" id="exit-quiz">EXIT QUIZ</button><button class="btn-small dark" id="next-question" '+(!quiz.answered?'disabled':'')+'>'+(quiz.pos===total-1?'SEE RESULTS':'NEXT QUESTION →')+'</button></div></section>';
- app.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{if(quiz.answered)return;quiz.selected=+b.dataset.option;quiz.answered=true;if(quiz.selected===item.a)quiz.score++;renderQuestion();app.querySelectorAll("[data-option]").forEach(o=>{const n=+o.dataset.option;if(n===item.a)o.classList.add("correct");else if(n===quiz.selected)o.classList.add("wrong");});});
- $("#exit-quiz").onclick=()=>{quiz={items:[],pos:0,score:0,answered:false,done:false,selected:null};renderQuiz();};
+ app.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{if(quiz.answered)return;quiz.selected=+b.dataset.option;quiz.answered=true;if(quiz.selected===item.a)quiz.score++;renderQuestion();app.querySelectorAll("[data-option]").forEach(o=>{const n=+o.dataset.option;if(n===item.a)o.classList.add("correct");else if(n===quiz.selected)o.classList.add("wrong");});const next=$("#next-question");if(next)next.focus();});
+ $("#exit-quiz").onclick=()=>{quiz={items:[],pos:0,score:0,answered:false,done:false,selected:null};renderQuiz();$("#start-quiz")?.focus();};
  $("#next-question").onclick=()=>{if(!quiz.answered)return;if(quiz.pos===total-1){quiz.done=true;showResults();}else{quiz.pos++;quiz.answered=false;quiz.selected=null;renderQuestion();}};
 }
 function showResults(){app.innerHTML='<section class="quiz-panel quiz-results fade"><div class="eyebrow">QUIZ COMPLETE</div><strong>'+quiz.score+' / '+quiz.items.length+'</strong><h3>'+Math.round(quiz.score/quiz.items.length*100)+'% score</h3><p>'+ (quiz.score/quiz.items.length>=.8?"Strong work. Review the explanations and keep the concepts connected.":quiz.score/quiz.items.length>=.5?"Good start. Revisit the lessons where you felt uncertain.":"Use this as a map for revision. Read the module summaries and try again.")+'</p><div class="quiz-actions" style="justify-content:center"><button class="btn-small" id="review-quiz">REVIEW ANSWERS</button><button class="btn-small dark" id="retry">TRY AGAIN ↗</button></div></section>';
  $("#retry").onclick=startQuiz;$("#review-quiz").onclick=()=>{app.innerHTML='<div class="section-intro"><div><h3>Answer review</h3><p>Your selected answers and the source-aligned explanations.</p></div></div>'+quiz.items.map((x,i)=>'<section class="quiz-panel" style="margin-bottom:9px"><div class="eyebrow">QUESTION '+(i+1)+' · '+esc(x.m.toUpperCase())+'</div><p class="quiz-question">'+esc(x.q)+'</p><p class="simple"><b>Correct answer:</b> '+esc(x.o[x.a])+'</p><p class="simple">'+esc(x.e)+'</p></section>').join("")+'<button class="btn-small dark" id="back-to-result">BACK TO SCORE</button>';$("#back-to-result").onclick=showResults;};
 }
 function render(){if(view==="overview")renderOverview();else if(view==="quiz")renderQuiz();else renderModule();}
+window.addEventListener("error",e=>console.error("Self & Society runtime error:",e.message));
 render();
 })();
