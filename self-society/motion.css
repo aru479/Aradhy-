@@ -34,16 +34,12 @@ button:active:not(:disabled){transform:translateY(1px) scale(.985)}
 .fade{animation:page-enter 440ms var(--ease-out) both}
 .reveal-pending{opacity:0;transform:translateY(14px);transition:opacity 520ms var(--ease-out),transform 520ms var(--ease-out)}
 .reveal-pending.is-visible{opacity:1;transform:translateY(0)}
-.cursor-dot,.cursor-ring{position:fixed;z-index:1000;top:0;left:0;pointer-events:none;border-radius:50%;opacity:0;transition:opacity 160ms ease,scale 180ms ease;mix-blend-mode:multiply}
-.cursor-dot{width:6px;height:6px;background:var(--maroon)}
-.cursor-ring{width:30px;height:30px;border:1px solid rgba(100,31,50,.42);background:rgba(243,215,122,.11)}
-.motion-ready .cursor-dot,.motion-ready .cursor-ring{opacity:1}
-.cursor-hover .cursor-ring{scale:1.55;background:rgba(217,165,46,.14);border-color:var(--gold)}
-.cursor-hover .cursor-dot{scale:1.45}
-.cursor-press .cursor-ring{scale:.76;background:rgba(166,50,62,.18)}
+.cursor-dot{position:fixed;z-index:1000;top:0;left:0;width:7px;height:7px;border-radius:50%;background:var(--maroon);opacity:0;pointer-events:none;transition:opacity 120ms ease,scale 140ms ease}
+.motion-ready .cursor-dot{opacity:1}
+.cursor-hover .cursor-dot{scale:1.5;background:var(--red)}
+.cursor-press .cursor-dot{scale:.75;background:var(--gold)}
 .interaction-ripple{position:absolute;z-index:1;width:12px;height:12px;border-radius:50%;background:rgba(217,165,46,.34);pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:ripple-out 520ms ease-out forwards;contain:strict}
 button,.module-card,.course-tile{position:relative;isolation:isolate}
-button:disabled{pointer-events:auto}
 @media(hover:hover) and (pointer:fine){button:not(:disabled):hover{filter:brightness(1.015)}}
 @keyframes orbit-breathe{from{transform:rotate(-27deg) scale(.98)}to{transform:rotate(-20deg) scale(1.04)}}
 @keyframes orbit-turn{to{transform:rotate(402deg)}}
@@ -55,7 +51,7 @@ button:disabled{pointer-events:auto}
 @keyframes ripple-out{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
 @media(pointer:fine){.motion-ready,.motion-ready body,.motion-ready button,.motion-ready a,.motion-ready .module-card,.motion-ready .course-tile,.motion-ready .option,.motion-ready .lesson-btn,.motion-ready summary{cursor:none}.motion-ready input{cursor:text}}
 @media(pointer:fine){.motion-native-cursor,.motion-native-cursor body,.motion-native-cursor button,.motion-native-cursor a,.motion-native-cursor .module-card,.motion-native-cursor .course-tile,.motion-native-cursor .option,.motion-native-cursor .lesson-btn,.motion-native-cursor summary{cursor:auto}.motion-native-cursor input{cursor:text}}
-@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+@media(pointer:coarse){.cursor-dot{display:none}}
 @media(max-width:820px){.module-card:hover{transform:translateY(-3px)}.orbit-b{animation-duration:60s}}
 @media(hover:none){.module-card:hover,.perma:hover,.flow-node:hover{transform:none;box-shadow:none}.module-card:after{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-pending{opacity:1;transform:none}.cursor-dot,.cursor-ring{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-pending{opacity:1;transform:none}.cursor-dot{display:none}}
